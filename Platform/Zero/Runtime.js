@@ -46,7 +46,7 @@ const Runtime = (function () {
       productVersion: Settings.Game.Version,
       matchWebGLToCanvasSize: true,
       devicePixelRatio: Ratio(Options.Canvas, Settings.Game.Pixels),
-      showBanner: function (Message, Kind) { if (Kind === "error") console.error(Message); else console.warn(Message); }
+      showBanner: function () {}
     }, function (Share) { Phase("Extract", Share); });
     addEventListener("resize", function () { if (Instance.Module) Instance.Module.devicePixelRatio = Ratio(Options.Canvas, Settings.Game.Pixels); });
     Options.Opened();
