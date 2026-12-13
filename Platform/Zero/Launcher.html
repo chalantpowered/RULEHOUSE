@@ -2,6 +2,7 @@
 <html lang="en" style="background:#000;color-scheme:dark">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" href="Icon.png">
 <title>Rulehouse</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -19,9 +20,10 @@
 #Cover.Failed .Logo { filter: grayscale(1) brightness(0.7345); }
 
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
-#canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 #Cover { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; color: #e8eaed; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
-#Cover .Logo { margin-bottom: 34px; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+#Cover .Logo { margin-bottom: 34px; }
+#Cover .Logo img { display: block; width: min(336px, 70vw); height: auto; image-rendering: pixelated; }
 #Cover .Track { width: min(207px, 41.3vw); height: 8px; background: #0f0f0f; border-radius: 999px; overflow: hidden; }
 #Cover .Track i { display: block; height: 6px; width: 0; margin: 1px; background: #e8eaed; border-radius: 999px; max-width: calc(100% - 2px); }
 #Corner { position: absolute; left: 17px; bottom: 17px; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
@@ -31,7 +33,7 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 <body>
 <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
 <div id="Cover">
-<div class="Logo">Rulehouse</div>
+<div class="Logo"><img src="Logo.png" alt="Rulehouse"></div>
 <div class="Track"><i id="Fill"></i></div>
 <div id="Corner"><span>Rulehouse </span><span id="Edition"><span></span><span></span><span></span></span></div>
 <div id="Note">Rulehouse © Dalichrome. Offline launcher, used with permission.</div>

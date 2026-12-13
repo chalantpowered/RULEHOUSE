@@ -3,6 +3,11 @@ const Runtime = (function () {
     return URL.createObjectURL(new Blob([Bytes], { type: Type }));
   };
 
+  const Ratio = function (Canvas, Budget) {
+    const Area = Math.max(1, Canvas.clientWidth * Canvas.clientHeight);
+    return Math.min(window.devicePixelRatio || 1, Math.max(0.5, Math.sqrt(Budget / Area)));
+  };
+
   const Load = function (Address) {
     return new Promise(function (Resolve, Reject) {
       const Tag = document.createElement("script");
@@ -30,7 +35,7 @@ const Runtime = (function () {
     await Load(Loader);
     Phase("Start", 1);
 
-    await createUnityInstance(Options.Canvas, {
+    const Instance = await createUnityInstance(Options.Canvas, {
       arguments: [],
       dataUrl: Data,
       frameworkUrl: Framework,
@@ -40,8 +45,10 @@ const Runtime = (function () {
       productName: Settings.Game.Name,
       productVersion: Settings.Game.Version,
       matchWebGLToCanvasSize: true,
+      devicePixelRatio: Ratio(Options.Canvas, Settings.Game.Pixels),
       showBanner: function (Message, Kind) { if (Kind === "error") console.error(Message); else console.warn(Message); }
     }, function (Share) { Phase("Extract", Share); });
+    addEventListener("resize", function () { if (Instance.Module) Instance.Module.devicePixelRatio = Ratio(Options.Canvas, Settings.Game.Pixels); });
     Options.Opened();
   };
 

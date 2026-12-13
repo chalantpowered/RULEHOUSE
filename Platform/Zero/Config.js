@@ -35,7 +35,8 @@ const Config = {
   Game: {
     Company: "Dalichrome",
     Name: "Rulehouse",
-    Version: "demo.1.1"
+    Version: "demo.1.1",
+    Pixels: 1327104
   },
   Phases: {
     Check: [0, 0.04],
